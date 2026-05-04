@@ -1,0 +1,110 @@
+{
+  "breakdown": {
+    "heading": "Breakdown",
+    "empty": "Add shifts with dates, times and day types to see the breakdown.",
+    "columns": {
+      "date": "Date",
+      "segment": "Segment",
+      "type": "Type",
+      "hours": "Hours",
+      "surcharge": "Surcharge",
+      "value": "Value"
+    },
+    "total": "Total",
+    "subtotal": "Subtotal"
+  },
+  "monthlySummary": {
+    "heading": "Monthly summary",
+    "totalToPay": "Total to pay",
+    "workedTotal": "total hours worked",
+    "hourlyRate": "Hourly rate",
+    "days": "Days",
+    "breakdownByType": "Breakdown by type"
+  },
+  "salary": {
+    "heading": "Salary & hourly rate",
+    "baseSalary": "Monthly base salary",
+    "ordinaryHourlyRate": "Ordinary hourly rate"
+  },
+  "turns": {
+    "heading": "Worked shifts",
+    "addTurn": "Add shift",
+    "columns": {
+      "date": "Date",
+      "start": "Start",
+      "end": "End",
+      "break": "Break",
+      "type": "Type"
+    },
+    "removeDay": "Remove day"
+  },
+  "dayTypes": {
+    "auto": "Auto",
+    "ordinary": "Ordinary",
+    "sunday": "Sunday",
+    "holiday": "Holiday"
+  },
+  "segmentLabels": {
+    "ordinary": "Ordinary",
+    "nighttime": "Nighttime",
+    "overtimeDaytime": "Daytime overtime",
+    "overtimeNighttime": "Nighttime overtime",
+    "sunday": "Sunday/Holiday",
+    "sundayNighttime": "Sunday nighttime",
+    "overtimeSunday": "Sunday daytime overtime",
+    "overtimeSundayNighttime": "Sunday nighttime overtime"
+  },
+  "config": {
+    "title": "Settings",
+    "description": "Adjust schedules and surcharge percentages.",
+    "schedule": "Schedule",
+    "surcharges": "Surcharges",
+    "baseSalary": "Monthly base salary",
+    "currency": "Currency",
+    "hourlyRate": "Ordinary hourly rate",
+    "restore": "Restore {country}",
+    "footerCustom": "Modified values. Restore {country} to revert to legal defaults.",
+    "footerPreset": "Preset {country} active.",
+    "scheduleLabels": {
+      "daytimeStart": "Legal daytime start",
+      "daytimeEnd": "Nighttime start",
+      "breakMinutes": "Break (min)",
+      "dailyHours": "Max daily hours",
+      "weeklyHours": "Weekly hours",
+      "monthlyHours": "Monthly hours"
+    },
+    "surchargeLabels": {
+      "ordinary": "Ordinary",
+      "nighttime": "Nighttime",
+      "overtimeDaytime": "Daytime overtime",
+      "overtimeNighttime": "Nighttime overtime",
+      "sunday": "Sunday daytime",
+      "sundayNighttime": "Sunday nighttime",
+      "overtimeSunday": "Sunday daytime overtime",
+      "overtimeSundayNighttime": "Sunday nighttime overtime"
+    },
+    "tooltips": {
+      "schedule": {
+        "daytimeStart": "Start of the legal daytime range. Hours within this range are paid as daytime hours.",
+        "daytimeEnd": "End of the legal daytime range and start of nighttime. 12 hours of night from this time.",
+        "breakMinutes": "Duration of break/lunch in minutes. Deducted from the midpoint of the shift to calculate net hours.",
+        "dailyHours": "Maximum ordinary hours per day (Mon-Fri). Overtime starts after this limit.",
+        "weeklyHours": "Maximum ordinary hours per week. Saturday takes the remaining hours to complete this limit.",
+        "monthlyHours": "Total ordinary working hours per month. Defines the value of each hour worked (Salary ÷ monthly hours).",
+        "baseSalary": "Gross monthly salary. Divided by monthly hours to obtain the ordinary hourly rate.",
+        "currency": "Currency in which monetary values are expressed and the result is formatted.",
+        "hourlyRate": "Value of one ordinary hour of work. Calculated as Base salary ÷ Monthly hours."
+      },
+      "surcharge": {
+        "ordinary": "Ordinary daytime hour. No additional surcharge (0%).",
+        "nighttime": "Surcharge for nighttime work (7 PM to 7 AM). Legal base: 35% in Colombia.",
+        "overtimeDaytime": "Surcharge for overtime worked during daytime. Legal base: 25% in Colombia.",
+        "overtimeNighttime": "Surcharge for overtime worked during nighttime. Legal base: 75% in Colombia.",
+        "sunday": "Surcharge for Sunday or holiday work during daytime. Varies by legislation (80%-100%).",
+        "sundayNighttime": "Surcharge for Sunday or holiday work during nighttime. Accumulates nighttime + Sunday.",
+        "overtimeSunday": "Surcharge for overtime on Sunday or holiday daytime. Legal base: 100% in Colombia.",
+        "overtimeSundayNighttime": "Surcharge for overtime on Sunday or holiday nighttime. Maximum possible surcharge."
+      }
+    }
+  }
+}

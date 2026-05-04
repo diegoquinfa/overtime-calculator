@@ -1,0 +1,279 @@
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+.wrap { padding: 1rem 0; }
+.section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+.row-header { display: grid; grid-template-columns: 36px 1fr 1fr 1fr 1fr; gap: 8px; font-size: 12px; color: var(--color-text-secondary); padding: 0 1.25rem; margin-bottom: 4px; }
+.turn-row { display: grid; grid-template-columns: 36px 1fr 1fr 1fr 1fr; gap: 8px; align-items: center; padding: 10px 1.25rem; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); margin-bottom: 6px; background: var(--color-background-primary); }
+.turn-num { width: 24px; height: 24px; border-radius: 50%; background: var(--color-background-secondary); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: var(--color-text-secondary); }
+input[type="date"], input[type="time"] { font-size: 13px; padding: 4px 6px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-secondary); color: var(--color-text-primary); width: 100%; }
+.add-btn { font-size: 13px; color: var(--color-text-info); background: var(--color-background-info); border: 0.5px solid var(--color-border-info); border-radius: var(--border-radius-md); padding: 6px 14px; cursor: pointer; }
+.calc-btn { font-size: 14px; font-weight: 500; color: var(--color-text-primary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 8px 20px; cursor: pointer; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.metric { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; }
+.metric-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.metric-value { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.metric-value.accent { color: var(--color-text-success); }
+.detail-table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.detail-table th { text-align: left; font-weight: 500; font-size: 12px; color: var(--color-text-secondary); padding: 6px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+.detail-table td { padding: 8px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+.detail-table tr:last-child td { border-bottom: none; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 500; }
+.badge-diurna { background: var(--color-background-warning); color: var(--color-text-warning); }
+.badge-nocturna { background: var(--color-background-info); color: var(--color-text-info); }
+.badge-dominical { background: var(--color-background-danger); color: var(--color-text-danger); }
+.badge-noc-dom { background: #EEEDFE; color: #3C3489; }
+.salary-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.salary-row label { font-size: 14px; color: var(--color-text-secondary); white-space: nowrap; }
+.salary-input { font-size: 15px; font-weight: 500; padding: 6px 10px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-secondary); color: var(--color-text-primary); width: 180px; }
+.hora-val { font-size: 13px; color: var(--color-text-secondary); }
+.hora-val strong { color: var(--color-text-primary); font-weight: 500; }
+.del-btn { font-size: 12px; color: var(--color-text-secondary); background: none; border: none; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+.del-btn:hover { background: var(--color-background-danger); color: var(--color-text-danger); }
+.notice { font-size: 12px; color: var(--color-text-secondary); margin-top: 8px; line-height: 1.5; padding: 8px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); border-left: 2px solid var(--color-border-secondary); border-top-left-radius: 0; border-bottom-left-radius: 0; }
+</style>
+
+<div class="wrap">
+  <h2 class="sr-only">Calculadora de horas extra Colombia 2026</h2>
+
+  <div class="card" style="margin-bottom: 16px;">
+    <div class="section-title" style="margin-bottom: 12px;">Salario mensual</div>
+    <div class="salary-row">
+      <label>$</label>
+      <input class="salary-input" type="number" id="salary" value="2500000" min="1000000" step="50000">
+      <span class="hora-val" id="hora-display">Hora ordinaria: <strong>$11.364</strong></span>
+    </div>
+    <p class="notice">Jornada 44h/sem → 220h/mes · Nocturno desde las 7 pm · Recargo dominical 80% (enero–junio 2026, Ley 2466)</p>
+  </div>
+
+  <div class="section-title">Turnos trabajados</div>
+  <div class="row-header">
+    <span></span><span>Fecha</span><span>Inicio</span><span>Fin</span><span></span>
+  </div>
+  <div id="turns-container"></div>
+
+  <div style="display: flex; gap: 10px; margin: 12px 0 20px;">
+    <button class="add-btn" onclick="addTurn()">+ agregar turno</button>
+    <button class="calc-btn" onclick="calcular()">Calcular →</button>
+  </div>
+
+  <div id="results" style="display:none;">
+    <div class="section-title">Resumen</div>
+    <div class="metrics" id="metrics-grid"></div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom: 12px;">Detalle por tramo</div>
+      <table class="detail-table">
+        <thead>
+          <tr>
+            <th>Fecha</th><th>Tramo</th><th>Tipo</th><th>Horas</th><th>Recargo</th><th>Valor</th>
+          </tr>
+        </thead>
+        <tbody id="detail-body"></tbody>
+      </table>
+    </div>
+    <p class="notice">Este cálculo es informativo. Verifica con tu asesor laboral. Límite legal: máx 2h extra/día y 12h/semana.</p>
+  </div>
+</div>
+
+<script>
+const fmt = (n) => '$' + Math.round(n).toLocaleString('es-CO');
+const fmtH = (h) => h % 1 === 0 ? h + 'h' : h.toFixed(2) + 'h';
+
+const defaultTurns = [
+  { date: '2026-03-01', start: '19:00', end: '20:00' },
+  { date: '2026-03-14', start: '17:00', end: '20:00' },
+  { date: '2026-03-22', start: '07:30', end: '22:00' },
+  { date: '2026-03-23', start: '09:00', end: '22:00' },
+];
+
+let turns = defaultTurns.map((t, i) => ({ ...t, id: i + 1 }));
+let nextId = turns.length + 1;
+
+function getHoraOrdinaria() {
+  const sal = parseFloat(document.getElementById('salary').value) || 2500000;
+  const hDia = 44 / 6;
+  const hMes = hDia * 30;
+  return sal / hMes;
+}
+
+function updateHoraDisplay() {
+  const h = getHoraOrdinaria();
+  document.getElementById('hora-display').innerHTML = `Hora ordinaria: <strong>${fmt(h)}</strong>`;
+}
+
+function renderTurns() {
+  const container = document.getElementById('turns-container');
+  container.innerHTML = '';
+  turns.forEach((t, idx) => {
+    const row = document.createElement('div');
+    row.className = 'turn-row';
+    row.innerHTML = `
+      <div class="turn-num">${idx + 1}</div>
+      <input type="date" value="${t.date}" onchange="turns[${idx}].date=this.value">
+      <input type="time" value="${t.start}" onchange="turns[${idx}].start=this.value">
+      <input type="time" value="${t.end}" onchange="turns[${idx}].end=this.value">
+      <button class="del-btn" onclick="removeTurn(${t.id})">✕</button>
+    `;
+    container.appendChild(row);
+  });
+}
+
+function addTurn() {
+  turns.push({ id: nextId++, date: '2026-03-01', start: '08:00', end: '17:00' });
+  renderTurns();
+}
+
+function removeTurn(id) {
+  turns = turns.filter(t => t.id !== id);
+  renderTurns();
+}
+
+function isDominical(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  return d.getDay() === 0;
+}
+
+function isFestivo(dateStr) {
+  const festivos2026 = [
+    '2026-01-01','2026-01-12','2026-03-23','2026-04-02','2026-04-03',
+    '2026-05-01','2026-05-18','2026-06-08','2026-06-29','2026-07-20',
+    '2026-08-07','2026-08-17','2026-10-12','2026-11-02','2026-11-16',
+    '2026-12-08','2026-12-25'
+  ];
+  return festivos2026.includes(dateStr);
+}
+
+function calcularTramos(turn, horaVal) {
+  const isDesc = isDominical(turn.date) || isFestivo(turn.date);
+  const [sh, sm] = turn.start.split(':').map(Number);
+  const [eh, em] = turn.end.split(':').map(Number);
+  let startMin = sh * 60 + sm;
+  let endMin = eh * 60 + em;
+  if (endMin <= startMin) endMin += 24 * 60;
+
+  const NOCTURNO_INICIO = 19 * 60;
+  const NOCTURNO_FIN = 30 * 60;
+  const JORNADA_ORDINARIA = 8 * 60;
+
+  let tramos = [];
+  let minWorked = 0;
+  let cur = startMin;
+
+  while (cur < endMin) {
+    let next = endMin;
+    if (cur < NOCTURNO_INICIO && next > NOCTURNO_INICIO) next = NOCTURNO_INICIO;
+    const durMin = next - cur;
+    const durH = durMin / 60;
+
+    const isNoc = cur >= NOCTURNO_INICIO || cur < (6 * 60);
+    const isExtra = minWorked >= JORNADA_ORDINARIA;
+
+    let tipo, recargo, factor;
+    if (isDesc) {
+      if (isNoc) {
+        if (isExtra) { tipo = 'Extra noc. dominical'; recargo = '150%'; factor = 2.5; }
+        else { tipo = 'Noc. dominical'; recargo = '115%'; factor = 2.15; }
+      } else {
+        if (isExtra) { tipo = 'Extra diurna dominical'; recargo = '105%'; factor = 2.05; }
+        else { tipo = 'Dominical/festivo'; recargo = '80%'; factor = 1.8; }
+      }
+    } else {
+      if (isNoc) {
+        if (isExtra) { tipo = 'Extra nocturna'; recargo = '75%'; factor = 1.75; }
+        else { tipo = 'Recargo nocturno'; recargo = '35%'; factor = 1.35; }
+      } else {
+        if (isExtra) { tipo = 'Extra diurna'; recargo = '25%'; factor = 1.25; }
+        else { tipo = 'Ordinaria'; recargo = '0%'; factor = 1.0; }
+      }
+    }
+
+    tramos.push({
+      tipo, recargo, factor,
+      horas: durH,
+      valor: horaVal * durH * factor,
+      inicio: toHHMM(cur),
+      fin: toHHMM(next % (24 * 60))
+    });
+
+    minWorked += durMin;
+    cur = next;
+  }
+
+  return tramos;
+}
+
+function toHHMM(min) {
+  const m = min % (24 * 60);
+  return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+}
+
+function getBadgeClass(tipo) {
+  if (tipo.includes('nocturna') || tipo.includes('nocturno') || tipo.includes('Noc')) return 'badge-nocturna';
+  if (tipo.includes('dominical') || tipo.includes('Dominical') || tipo.includes('festivo')) return 'badge-dominical';
+  if (tipo.includes('Extra')) return 'badge-diurna';
+  return '';
+}
+
+function formatDateLabel(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  const days = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  return days[d.getDay()] + ' ' + d.getDate() + '/03';
+}
+
+function calcular() {
+  const horaVal = getHoraOrdinaria();
+  const tbody = document.getElementById('detail-body');
+  tbody.innerHTML = '';
+
+  let totalHoras = 0, totalValor = 0;
+  let countExtra = 0, countNoc = 0;
+
+  turns.forEach(t => {
+    if (!t.date || !t.start || !t.end) return;
+    const tramos = calcularTramos(t, horaVal);
+    const label = formatDateLabel(t.date);
+
+    tramos.forEach((tr, i) => {
+      totalHoras += tr.horas;
+      totalValor += tr.valor;
+      if (tr.tipo.includes('Extra')) countExtra += tr.horas;
+      if (tr.tipo.toLowerCase().includes('noc')) countNoc += tr.horas;
+
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td style="color:var(--color-text-secondary)">${i === 0 ? label : ''}</td>
+        <td style="font-size:12px;color:var(--color-text-secondary)">${tr.inicio}–${tr.fin}</td>
+        <td><span class="badge ${getBadgeClass(tr.tipo)}">${tr.tipo}</span></td>
+        <td>${fmtH(tr.horas)}</td>
+        <td style="color:var(--color-text-secondary)">${tr.recargo}</td>
+        <td style="font-weight:500">${fmt(tr.valor)}</td>
+      `;
+      tbody.appendChild(row);
+    });
+
+    const sep = document.createElement('tr');
+    sep.innerHTML = '<td colspan="6" style="padding:2px;border-bottom:0.5px solid var(--color-border-secondary)"></td>';
+    tbody.appendChild(sep);
+  });
+
+  document.getElementById('metrics-grid').innerHTML = `
+    <div class="metric"><div class="metric-label">Total horas</div><div class="metric-value">${fmtH(totalHoras)}</div></div>
+    <div class="metric"><div class="metric-label">Horas extra</div><div class="metric-value">${fmtH(countExtra)}</div></div>
+    <div class="metric"><div class="metric-label">Horas nocturnas</div><div class="metric-value">${fmtH(countNoc)}</div></div>
+    <div class="metric"><div class="metric-label">Total a pagar</div><div class="metric-value accent">${fmt(totalValor)}</div></div>
+  `;
+
+  document.getElementById('results').style.display = 'block';
+}
+
+document.getElementById('salary').addEventListener('input', () => {
+  updateHoraDisplay();
+  const res = document.getElementById('results');
+  if (res.style.display !== 'none') calcular();
+});
+
+updateHoraDisplay();
+renderTurns();
+calcular();
+</script>

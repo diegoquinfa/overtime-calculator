@@ -1,0 +1,23 @@
+{
+  "header": {
+    "tagline": "Recargos legales · Open source"
+  },
+  "sheet": {
+    "settings": "Configuración",
+    "country": "País",
+    "configuration": "Configuración",
+    "source": "Fuente",
+    "githubRepo": "Repositorio GitHub"
+  },
+  "countrySelector": {
+    "placeholder": "Buscar país...",
+    "empty": "Sin resultados."
+  },
+  "datePicker": {
+    "placeholder": "Seleccionar fecha"
+  },
+  "footer": {
+    "madeWith": "Hecho con",
+    "openSource": "Código abierto"
+  }
+}

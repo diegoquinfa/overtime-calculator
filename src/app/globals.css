@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+:root {
+  /* Surfaces */
+  --background: #0a0a0d;
+  --foreground: #f0eeff;
+  --card: #111116;
+  --card-foreground: #f0eeff;
+  --popover: #111116;
+  --popover-foreground: #f0eeff;
+
+  /* Brand (purple) */
+  --primary: #7c6aee;
+  --primary-foreground: #ffffff;
+  --brand: #7c6aee;
+  --brand-hover: #5e50c8;
+  --brand-soft: #9b87f5;
+  --brand-light: #c4b8ff;
+  --brand-bright: #e0d9ff;
+  --brand-tint: rgba(124, 106, 238, 0.1);
+  --brand-tint-strong: rgba(124, 106, 238, 0.15);
+
+  /* Inputs / secondary surfaces */
+  --secondary: #19191f;
+  --secondary-foreground: #f0eeff;
+  --muted: #19191f;
+  --muted-foreground: #a0a0c0;
+  --accent: rgba(124, 106, 238, 0.1);
+  --accent-foreground: #9b87f5;
+
+  /* Borders — used only for inputs, dividers, and focus rings */
+  --border: #222228;
+  --border-hover: #303040;
+  --input: #19191f;
+  --ring: #7c6aee;
+
+  /* Text */
+  --text-primary: #f0eeff;
+  --text-secondary: #a0a0c0;
+  --text-tertiary: #6b6b8a;
+
+  /* Semantics */
+  --success: #1d9e75;
+  --success-bg: rgba(29, 158, 117, 0.15);
+  --warning: #ba7517;
+  --warning-bg: rgba(186, 117, 23, 0.15);
+  --destructive: #e24b4a;
+  --destructive-foreground: #f0eeff;
+  --error: #e24b4a;
+  --error-bg: rgba(226, 75, 74, 0.15);
+
+  /* Charts (use brand variants) */
+  --chart-1: #7c6aee;
+  --chart-2: #9b87f5;
+  --chart-3: #c4b8ff;
+  --chart-4: #1d9e75;
+  --chart-5: #ba7517;
+
+  --radius: 0.125rem;
+
+  /* Sidebar (kept for shadcn compat) */
+  --sidebar: #16161d;
+  --sidebar-foreground: #f0eeff;
+  --sidebar-primary: #7c6aee;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e1e28;
+  --sidebar-accent-foreground: #f0eeff;
+  --sidebar-border: #2a2a38;
+  --sidebar-ring: #7c6aee;
+}
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-serif: var(--font-jakarta), system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-light: var(--brand-light);
+  --color-brand-bright: var(--brand-bright);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-tint-strong: var(--brand-tint-strong);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .text-heading {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+  }
+  .text-subheading {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-primary);
+  }
+  .text-body {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+  .text-label {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-tertiary);
+  }
+  .text-mono-value {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--brand-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .text-mono-small {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .skeleton-pulse {
+    background: var(--secondary);
+    animation: skel-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes skel-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Subtle scrollbar in dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* Native input pickers in dark theme */
+input[type="time"],
+input[type="date"],
+input[type="number"] {
+  color-scheme: dark;
+}

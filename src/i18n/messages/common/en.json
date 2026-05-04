@@ -1,0 +1,23 @@
+{
+  "header": {
+    "tagline": "Legal surcharges · Open source"
+  },
+  "sheet": {
+    "settings": "Settings",
+    "country": "Country",
+    "configuration": "Configuration",
+    "source": "Source",
+    "githubRepo": "GitHub Repository"
+  },
+  "countrySelector": {
+    "placeholder": "Search country...",
+    "empty": "No results."
+  },
+  "datePicker": {
+    "placeholder": "Select date"
+  },
+  "footer": {
+    "madeWith": "Made with",
+    "openSource": "Open source"
+  }
+}

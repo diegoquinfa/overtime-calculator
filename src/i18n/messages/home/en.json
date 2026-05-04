@@ -1,0 +1,13 @@
+{
+  "title": "Hello World!",
+  "meta": {
+    "title": "Overtime Calculator",
+    "description": "Calculate your overtime hours with legal precision. Automatic breakdown into ordinary, nighttime, Sunday, and holiday segments with Colombia labor law surcharges."
+  },
+  "hero": {
+    "badge": "Preset Colombia",
+    "heading": "Calculate your overtime with legal precision.",
+    "description": "Enter your actual time ranges. The calculator breaks down each day into segments — ordinary, nighttime, Sunday, and overtime — applying the corresponding surcharges."
+  },
+  "disclaimer": "The calculation updates in real time as you modify the data. Percentages start from the Colombia legal preset, but you can adjust them in advanced settings."
+}

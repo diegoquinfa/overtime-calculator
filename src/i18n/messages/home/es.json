@@ -1,0 +1,13 @@
+{
+  "title": "Hola mundo",
+  "meta": {
+    "title": "Calculadora de Horas Extra",
+    "description": "Calcula tus horas extras con precisión legal. Desglose automático en segmentos ordinarios, nocturnos, dominicales y festivos con recargos según la ley colombiana."
+  },
+  "hero": {
+    "badge": "Preset Colombia",
+    "heading": "Calcula tus horas extras con precisión legal.",
+    "description": "Ingresa tus rangos horarios reales. La calculadora descompone cada día en segmentos — ordinarias, nocturnas, dominicales y extras — aplicando los recargos correspondientes."
+  },
+  "disclaimer": "El cálculo se actualiza en tiempo real conforme modificas los datos. Los porcentajes parten del preset legal de Colombia, pero puedes ajustarlos en configuración avanzada."
+}

@@ -1,0 +1,32 @@
+export const POPULAR_CURRENCIES = [
+  // AMERICA
+  "COP",
+  "MXN",
+  "ARS",
+  "CLP",
+  "PEN",
+  "BRL",
+  "UYU",
+  "PYG",
+  "GTQ",
+  "CRC",
+  "HNL",
+  "NIO",
+  "PAB",
+  "CUP",
+  "USD",
+  // Europa
+  "EUR",
+  "GBP",
+  "CHF",
+  // Asia
+  "JPY",
+  "CNY",
+  "INR",
+  "SGD",
+  "THB",
+  "IDR",
+  "MYR",
+  "HKD",
+  "SAR",
+];

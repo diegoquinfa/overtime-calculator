@@ -1,0 +1,110 @@
+{
+  "breakdown": {
+    "heading": "Desglose",
+    "empty": "Agrega turnos con fechas, horarios y tipos de día para ver el desglose.",
+    "columns": {
+      "date": "Fecha",
+      "segment": "Tramo",
+      "type": "Tipo",
+      "hours": "Horas",
+      "surcharge": "Recargo",
+      "value": "Valor"
+    },
+    "total": "Total",
+    "subtotal": "Subtotal"
+  },
+  "monthlySummary": {
+    "heading": "Resumen mensual",
+    "totalToPay": "Total a pagar",
+    "workedTotal": "trabajadas en total",
+    "hourlyRate": "Valor hora",
+    "days": "Días",
+    "breakdownByType": "Desglose por tipo"
+  },
+  "salary": {
+    "heading": "Salario y valor hora",
+    "baseSalary": "Salario base mensual",
+    "ordinaryHourlyRate": "Valor hora ordinaria"
+  },
+  "turns": {
+    "heading": "Turnos trabajados",
+    "addTurn": "Agregar turno",
+    "columns": {
+      "date": "Fecha",
+      "start": "Inicio",
+      "end": "Fin",
+      "break": "Descanso",
+      "type": "Tipo"
+    },
+    "removeDay": "Eliminar día"
+  },
+  "dayTypes": {
+    "auto": "Auto",
+    "ordinary": "Ordinario",
+    "sunday": "Dominical",
+    "holiday": "Festivo"
+  },
+  "segmentLabels": {
+    "ordinary": "Ordinaria",
+    "nighttime": "Nocturna",
+    "overtimeDaytime": "Extra diurna",
+    "overtimeNighttime": "Extra nocturna",
+    "sunday": "Dominical o festivo",
+    "sundayNighttime": "Dominical nocturna",
+    "overtimeSunday": "Extra dominical diurna",
+    "overtimeSundayNighttime": "Extra dominical nocturna"
+  },
+  "config": {
+    "title": "Configuración",
+    "description": "Ajusta horarios y porcentajes de recargo.",
+    "schedule": "Jornada",
+    "surcharges": "Recargos",
+    "baseSalary": "Salario base mensual",
+    "currency": "Moneda",
+    "hourlyRate": "Valor hora ordinaria",
+    "restore": "Restaurar {country}",
+    "footerCustom": "Valores modificados. Restaura {country} para volver a la ley.",
+    "footerPreset": "Preset {country} activo.",
+    "scheduleLabels": {
+      "daytimeStart": "Inicio diurno legal",
+      "daytimeEnd": "Inicio nocturno",
+      "breakMinutes": "Descanso (min)",
+      "dailyHours": "Horas diarias max",
+      "weeklyHours": "Horas semanales",
+      "monthlyHours": "Horas mensuales"
+    },
+    "surchargeLabels": {
+      "ordinary": "Ordinaria",
+      "nighttime": "Nocturna",
+      "overtimeDaytime": "Extra diurna",
+      "overtimeNighttime": "Extra nocturna",
+      "sunday": "Dominical diurna",
+      "sundayNighttime": "Dominical nocturna",
+      "overtimeSunday": "Extra dominical diurna",
+      "overtimeSundayNighttime": "Extra dominical nocturna"
+    },
+    "tooltips": {
+      "schedule": {
+        "daytimeStart": "Inicio del rango legal diurno. Horas dentro de este rango se pagan como diurnas.",
+        "daytimeEnd": "Fin del rango legal diurno e inicio del horario nocturno. 12h de noche a partir de esta hora.",
+        "breakMinutes": "Duración del descanso/almuerzo en minutos. Se descuenta del punto medio del turno para calcular horas netas.",
+        "dailyHours": "Máximo de horas ordinarias por día (L-V). Después de este límite inician las horas extra.",
+        "weeklyHours": "Máximo de horas ordinarias por semana. El sábado toma las horas faltantes para completar este límite.",
+        "monthlyHours": "Total de horas laborales ordinarias por mes. Define el valor de la hora trabajada (Salario ÷ horas mensuales).",
+        "baseSalary": "Salario bruto mensual. Se divide entre las horas mensuales para obtener el valor de la hora ordinaria.",
+        "currency": "Moneda en la que se expresan los valores monetarios y se formatea el resultado.",
+        "hourlyRate": "Valor de una hora ordinaria de trabajo. Se calcula como Salario base ÷ Horas mensuales."
+      },
+      "surcharge": {
+        "ordinary": "Hora ordinaria diurna. Sin recargo adicional (0%).",
+        "nighttime": "Recargo por trabajo en horario nocturno (19:00 a 07:00). Base legal: 35% en Colombia.",
+        "overtimeDaytime": "Recargo por hora extra trabajada en horario diurno. Base legal: 25% en Colombia.",
+        "overtimeNighttime": "Recargo por hora extra trabajada en horario nocturno. Base legal: 75% en Colombia.",
+        "sunday": "Recargo por trabajo dominical o festivo en horario diurno. Varía por legislación (80%-100%).",
+        "sundayNighttime": "Recargo por trabajo dominical o festivo en horario nocturno. Acumula nocturno + dominical.",
+        "overtimeSunday": "Recargo por hora extra en domingo o festivo diurno. Base legal: 100% en Colombia.",
+        "overtimeSundayNighttime": "Recargo por hora extra en domingo o festivo nocturno. Máximo recargo posible."
+      }
+    }
+  }
+}
